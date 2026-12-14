@@ -1,0 +1,8 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: "Helm and kubectl mixin"
+description: Adds Helm and kubectl to the sandbox.
+version: "1.0.0"
+
+provides: ["helm", "kubectl"]

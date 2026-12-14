@@ -1,0 +1,33 @@
+#!/bin/bash
+set -euo pipefail
+
+sbx login
+sbx ls   # warms the sbx daemon now that we're signed in
+
+read -rsp "GitHub PAT: " github_pat; echo
+sbx secret set github --force -t "$github_pat"
+
+# Notion: register without OAuth, then authorize if the account has no valid credential yet.
+# sbx's MCP OAuth callback is loopback-only (127.0.0.1:<port> on this sandbox), but the browser
+# that signs in to Notion is on your laptop, so the final redirect fails to connect.
+# Copy that failed URL from the address bar and replay it from here with curl.
+sbx mcp add notion --url https://mcp.notion.com/mcp --skip-auth >/dev/null || true
+
+if sbx mcp auth status notion 2>/dev/null | grep -qi unauthorized; then
+  sbx mcp auth notion &
+  notion_auth_pid=$!
+  sleep 2   # let the "Open this URL..." line print before the prompt below
+
+  cat <<'PROMPT'
+
+Open the URL printed above in your own browser and sign in to Notion.
+It will then redirect to http://127.0.0.1:<port>/callback?... and fail to connect.
+That is expected: the address is this sandbox's loopback, not your laptop's.
+Copy that failed URL from your browser's address bar.
+PROMPT
+  read -rp "Paste the failed redirect URL here: " notion_callback_url
+  curl -s "$notion_callback_url" >/dev/null
+  wait "$notion_auth_pid"
+fi
+
+sbx mcp ls
