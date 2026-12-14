@@ -158,9 +158,9 @@ su - demo -s /bin/bash -c '
 '
 
 echo "==> installing start-demo"
-# One-time presenter setup, run from the terminal as `start-demo`. sbx login,
-# the GitHub PAT and the Notion OAuth are interactive and the credentials
-# belong to whoever is presenting, so they can't be baked into the lab.
+# One-time presenter setup, run from the terminal as `start-demo`. sbx login
+# is interactive and the account belongs to whoever is presenting, so it can't
+# be baked into the lab.
 install -m 0755 /opt/lab/files/start-demo /usr/local/bin/start-demo
 
 echo "==> provisioning complete"

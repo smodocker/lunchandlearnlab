@@ -1,6 +1,6 @@
 resource "lab" "sbx_demo_smo" {
   title       = "Docker Sandboxes (sbx) and AI Gov"
-  description = "AI Gov demo for Docker Sandboxes: a terminal with sbx installed, a Helm/kubectl kit, a GitHub secret and the Notion MCP server, plus the talk-track slides."
+  description = "AI Gov demo for Docker Sandboxes: a terminal with sbx installed and a Helm/kubectl kit, walking through building a sandbox, kits, network and file policy, MCP servers and the audit log, plus the talk-track slides."
 
   settings {
     // The track this lab came from allowed 8 hours (timelimit: 28800).
