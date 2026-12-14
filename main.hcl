@@ -25,9 +25,29 @@ resource "lab" "sbx_demo_smo" {
         reference = resource.page.start_here
       }
 
-      page "sandbox_demo" {
-        title     = "2. Sandbox Demo"
-        reference = resource.page.sandbox_demo
+      page "build_sandbox" {
+        title     = "2. Build a Docker Sandbox"
+        reference = resource.page.build_sandbox
+      }
+
+      page "sandbox_kits" {
+        title     = "3. Sandbox Kits"
+        reference = resource.page.sandbox_kits
+      }
+
+      page "network_and_files" {
+        title     = "4. Network and Files"
+        reference = resource.page.network_and_files
+      }
+
+      page "mcp_server" {
+        title     = "5. MCP Server"
+        reference = resource.page.mcp_server
+      }
+
+      page "audit_log" {
+        title     = "6. Audit Log"
+        reference = resource.page.audit_log
       }
     }
   }
