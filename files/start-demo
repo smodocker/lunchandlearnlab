@@ -3,4 +3,9 @@ set -euo pipefail
 
 # One-time setup: sign in to Docker (prints a URL to open and confirm in the browser).
 sbx login
+
+# Only reached once sbx login succeeds (set -e). The "Run the one-time setup"
+# task in the lab checks for this marker.
+touch "$HOME/.sbx-signed-in"
+
 sbx ls   # warms the sbx daemon now that we're signed in

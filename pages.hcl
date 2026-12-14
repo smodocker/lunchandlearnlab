@@ -1,6 +1,11 @@
 resource "page" "start_here" {
   title = "Start Here"
   file  = "instructions/01-start-here.md"
+
+  activities = {
+    "look_around" = resource.task.look_around
+    "run_setup"   = resource.task.run_setup
+  }
 }
 
 resource "page" "build_sandbox" {

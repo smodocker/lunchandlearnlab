@@ -35,6 +35,15 @@ chmod 755 /home/demo
 groupadd -f docker
 groupadd -f kvm
 usermod -aG docker,kvm demo
+
+# Write shell history after every command (not just on exit) so the lab's
+# task checks (tasks.hcl) can see which commands the learner has run.
+cat >> /home/demo/.bashrc <<'EOF'
+
+# Lab task checks read ~/.bash_history, so flush it after every command.
+shopt -s histappend
+export PROMPT_COMMAND='history -a'
+EOF
 # No sudo: ubuntu:24.04 doesn't ship it and nothing in the demo calls it
 # (provisioning runs as root). The track's NOPASSWD sudoers drop-in is dropped
 # for the same reason - see aig-demo-se/scripts/provision.sh.
