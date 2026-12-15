@@ -16,4 +16,4 @@
 - Docs (Notion, Confluence)
 - None yet
 
-**How do you decide which MCP servers are okay to use?**
+<instruqt-quiz id="open"></instruqt-quiz>

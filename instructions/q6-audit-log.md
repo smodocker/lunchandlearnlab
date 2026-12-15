@@ -13,5 +13,4 @@
 - A vendor dashboard
 - We wouldn't know
 
-**Who at your company would ask for an audit trail of agent activity, and what would they
-need to see?**
+<instruqt-quiz id="open"></instruqt-quiz>
