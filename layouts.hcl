@@ -4,11 +4,6 @@ resource "layout" "demo" {
       title  = "Shell"
       target = resource.terminal.shell
     }
-
-    tab "answers" {
-      title  = "📝 Answers"
-      target = resource.external_website.answers
-    }
   }
 
   column {

@@ -10,5 +10,3 @@
 
 Tell us about your project and which AI tools you use (Claude Code, Cursor, Copilot,
 something else?).
-
-👉 Answer in the **📝 Answers** tab, section **1. Start Here**.

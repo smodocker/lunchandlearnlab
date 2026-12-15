@@ -15,5 +15,3 @@
 
 **Who at your company would ask for an audit trail of agent activity, and what would they
 need to see?**
-
-👉 Answer in the **📝 Answers** tab, section **6. Audit Log**.

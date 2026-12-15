@@ -17,11 +17,3 @@ resource "terminal" "shell" {
   // the tmux wrapper that kept the shell alive across challenges isn't needed.
   working_directory = "/home/demo/sbx-demo-smo"
 }
-
-// The discovery form (Google Form), shown next to the Shell tab so learners
-// answer without leaving the lab. Created by create-discovery-form.gs.
-// "?embedded=true" is what lets Google Forms render inside a tab.
-resource "external_website" "answers" {
-  url                = "https://docs.google.com/forms/d/e/1FAIpQLSemtj-vOFSJzAcogTmrbyZ_IWZIPzU7nEkuOuGJ_F0roQG1Sg/viewform?embedded=true"
-  open_in_new_window = false
-}

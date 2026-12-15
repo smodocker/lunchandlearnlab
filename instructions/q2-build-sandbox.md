@@ -13,5 +13,3 @@
 - It's limited to the project folder I point it at
 - It runs in a container, VM or separate machine
 - I'm honestly not sure what it can access
-
-👉 Answer in the **📝 Answers** tab, section **2. Build a Docker Sandbox**.

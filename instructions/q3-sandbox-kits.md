@@ -12,5 +12,3 @@
 - A README and hope
 - Everyone sets up their own
 - Something else (Nix, a platform team, etc.)
-
-👉 Answer in the **📝 Answers** tab, section **3. Sandbox Kits**.

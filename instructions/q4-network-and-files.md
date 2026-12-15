@@ -24,5 +24,3 @@
 - Run it in a container or VM
 - Use a separate machine or account
 - Something else
-
-👉 Answer in the **📝 Answers** tab, section **4. Network and Files**.

@@ -17,5 +17,3 @@
 - None yet
 
 **How do you decide which MCP servers are okay to use?**
-
-👉 Answer in the **📝 Answers** tab, section **5. MCP Server**.
