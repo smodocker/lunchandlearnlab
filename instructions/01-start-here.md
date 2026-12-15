@@ -21,12 +21,11 @@ You'll see two things:
 This folder is a Git repo with one commit. It's the **workspace**: the one folder the agent
 gets to work in when we build a sandbox in the next chapter.
 
-<instruqt-task id="look_around">
+### 🕵️ Task 1: play detective
 
-**🕵️ Task 1: play detective.** Type `pwd` and then `ls` in the **Shell** tab, then click
-**Check**.
+Type `pwd` and then `ls` in the **Shell** tab, then click **Check**.
 
-</instruqt-task>
+<instruqt-task id="look_around"></instruqt-task>
 
 ## 🚀 Step 1: One-time setup
 
@@ -57,12 +56,12 @@ this screen. (Your code will be different from the one above. That's normal.)
 Lists your sandboxes. Right now that's an empty list, and that's fine. The real job here is to
 wake up the `sbx` background service now that you're signed in, so it's ready when you need it.
 
-<instruqt-task id="run_setup">
+### 🚀 Task 2: launch the setup
 
-**🚀 Task 2: launch the setup.** Run `start-demo` in the **Shell** tab, click the sign-in link,
-press the blue **Confirm** button, come back here, and click **Check**.
+Run `start-demo` in the **Shell** tab, click the sign-in link, press the blue **Confirm**
+button, come back here, and click **Check**.
 
-</instruqt-task>
+<instruqt-task id="run_setup"></instruqt-task>
 
 ## ✅ All set
 

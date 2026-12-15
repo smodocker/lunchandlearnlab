@@ -25,9 +25,19 @@ resource "lab" "sbx_demo_smo" {
         reference = resource.page.start_here
       }
 
+      page "questions_start_here" {
+        title     = "❓ Quick Questions"
+        reference = resource.page.questions_start_here
+      }
+
       page "build_sandbox" {
         title     = "2. Build a Docker Sandbox"
         reference = resource.page.build_sandbox
+      }
+
+      page "questions_build_sandbox" {
+        title     = "❓ Quick Questions"
+        reference = resource.page.questions_build_sandbox
       }
 
       page "sandbox_kits" {
@@ -35,9 +45,19 @@ resource "lab" "sbx_demo_smo" {
         reference = resource.page.sandbox_kits
       }
 
+      page "questions_sandbox_kits" {
+        title     = "❓ Quick Questions"
+        reference = resource.page.questions_sandbox_kits
+      }
+
       page "network_and_files" {
         title     = "4. Network and Files"
         reference = resource.page.network_and_files
+      }
+
+      page "questions_network_and_files" {
+        title     = "❓ Quick Questions"
+        reference = resource.page.questions_network_and_files
       }
 
       page "mcp_server" {
@@ -45,9 +65,19 @@ resource "lab" "sbx_demo_smo" {
         reference = resource.page.mcp_server
       }
 
+      page "questions_mcp_server" {
+        title     = "❓ Quick Questions"
+        reference = resource.page.questions_mcp_server
+      }
+
       page "audit_log" {
         title     = "6. Audit Log"
         reference = resource.page.audit_log
+      }
+
+      page "questions_audit_log" {
+        title     = "❓ Quick Questions"
+        reference = resource.page.questions_audit_log
       }
     }
   }
