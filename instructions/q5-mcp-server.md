@@ -16,4 +16,6 @@
 - Docs (Notion, Confluence)
 - None yet
 
-<instruqt-quiz id="open"></instruqt-quiz>
+**How do you decide which MCP servers are okay to use?**
+
+👉 Answer in the **📝 Answers** tab, section **5. MCP Server**.

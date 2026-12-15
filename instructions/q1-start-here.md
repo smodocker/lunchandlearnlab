@@ -6,4 +6,9 @@
 
 ## 🔎 Let's talk
 
-<instruqt-quiz id="open"></instruqt-quiz>
+**What are you using AI to build right now? What are you working on?**
+
+Tell us about your project and which AI tools you use (Claude Code, Cursor, Copilot,
+something else?).
+
+👉 Answer in the **📝 Answers** tab, section **1. Start Here**.

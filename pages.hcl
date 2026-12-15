@@ -13,8 +13,7 @@ resource "page" "questions_start_here" {
   file  = "instructions/q1-start-here.md"
 
   activities = {
-    "fun"  = resource.quiz.fun_start
-    "open" = resource.quiz.open_start
+    "fun" = resource.quiz.fun_start
   }
 }
 
@@ -70,8 +69,7 @@ resource "page" "questions_mcp_server" {
   file  = "instructions/q5-mcp-server.md"
 
   activities = {
-    "fun"  = resource.quiz.fun_mcp
-    "open" = resource.quiz.open_mcp
+    "fun" = resource.quiz.fun_mcp
   }
 }
 
@@ -85,7 +83,6 @@ resource "page" "questions_audit_log" {
   file  = "instructions/q6-audit-log.md"
 
   activities = {
-    "fun"  = resource.quiz.fun_audit
-    "open" = resource.quiz.open_audit
+    "fun" = resource.quiz.fun_audit
   }
 }
