@@ -82,7 +82,8 @@ apt-get update
 # Track's list (git curl ca-certificates cpu-checker bash-completion), minus
 # tmux (a Labs terminal tab is a single persistent session), plus iptables
 # for dockerd.
-apt-get install -y git curl ca-certificates cpu-checker bash-completion iptables
+apt-get install -y git curl ca-certificates cpu-checker bash-completion iptables \
+  python3 python3-venv
 
 echo "==> installing Docker Engine"
 # The track installed sbx only, with no Docker Engine. In a container, sbx
@@ -148,6 +149,48 @@ echo "==> granting access to /dev/kvm and the Docker socket"
 chgrp kvm /dev/kvm || true
 chmod 0666 /dev/kvm || true
 chmod 0666 /var/run/docker.sock 2>/dev/null || true
+
+echo "==> demo REST API and MCP server"
+# A dummy REST API (port 8001, Swagger UI at /) and an MCP server in front of it
+# (http://127.0.0.1:8000/mcp), used by the MCP Server chapter. Neither has any
+# authentication. Both run as the demo user in the background, like dockerd
+# above. A failure here is logged but doesn't fail the whole lab, since only the
+# MCP chapter needs it.
+mkdir -p /opt/demo-api
+cp -a /opt/lab/files/demo-api/. /opt/demo-api/
+python3 -m venv /opt/demo-api/venv
+/opt/demo-api/venv/bin/pip install --quiet -r /opt/demo-api/requirements.txt
+
+cat > /usr/local/bin/start-demo-services <<'EOF'
+#!/bin/bash
+cd /opt/demo-api
+setsid nohup venv/bin/uvicorn api:app --host 0.0.0.0 --port 8001 \
+  >"$HOME/demo-api.log" 2>&1 </dev/null &
+setsid nohup venv/bin/python mcp_server.py \
+  >"$HOME/demo-mcp.log" 2>&1 </dev/null &
+EOF
+chmod 755 /usr/local/bin/start-demo-services
+su - demo -c start-demo-services
+
+# The MCP server has no /health route, so any HTTP answer from /mcp (even a 4xx
+# for a plain GET) means it is listening.
+for _ in $(seq 1 30); do
+  curl -fsS http://127.0.0.1:8001/health >/dev/null 2>&1 \
+    && curl -s -o /dev/null http://127.0.0.1:8000/mcp && break
+  sleep 1
+done
+if curl -fsS http://127.0.0.1:8001/health >/dev/null 2>&1; then
+  echo "    demo REST API is up on :8001"
+else
+  echo "    WARNING: demo REST API did not start; see /home/demo/demo-api.log" >&2
+  tail -20 /home/demo/demo-api.log >&2 || true
+fi
+if curl -s -o /dev/null http://127.0.0.1:8000/mcp; then
+  echo "    demo MCP server is up on :8000/mcp"
+else
+  echo "    WARNING: demo MCP server did not start; see /home/demo/demo-mcp.log" >&2
+  tail -20 /home/demo/demo-mcp.log >&2 || true
+fi
 
 echo "==> writing the demo project"
 # files/ is mounted read-only; copy it rather than bind-mounting, since sbx

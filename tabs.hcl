@@ -17,3 +17,11 @@ resource "terminal" "shell" {
   // the tmux wrapper that kept the shell alive across challenges isn't needed.
   working_directory = "/home/demo/sbx-demo-smo"
 }
+
+// The demo REST API's Swagger UI (port 8001 in the lab container), so the
+// presenter can show every REST verb before wrapping the API in an MCP server.
+// It's open: no authentication.
+resource "service" "api_docs" {
+  target = resource.container.workstation
+  port   = 8001
+}
